@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tech-wallonia-app
+  labels:
+    app: tech-wallonia-app
+    backstage.io/kubernetes-id: tech-wallonia-app
+spec:
+  type: ClusterIP
+  selector:
+    app: tech-wallonia-app
+  ports:
+    - port: 8080
+      protocol: TCP
+      name: http

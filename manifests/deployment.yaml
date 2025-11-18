@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tech-wallonia-app
+  labels:
+    app: tech-wallonia-app
+    backstage.io/kubernetes-id: tech-wallonia-app
+spec:
+  selector:
+    matchLabels:
+      app: tech-wallonia-app
+  template:
+    metadata:
+      annotations:
+        prometheus.io/path: /actuator/prometheus
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+      labels:
+        app: tech-wallonia-app
+        backstage.io/kubernetes-id: tech-wallonia-app
+    spec:
+      containers:
+        - name: tech-wallonia-app
+          #image: quay.io/demo/tech-wallonia-app:1.0
+          image: quay.io/service-binding/spring-petclinic:latest
+          ports:
+            - containerPort: 8080
+              name: http
+          livenessProbe:
+            httpGet:
+              port: 8080
+              path: /actuator/health/liveness
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /actuator/health/readiness
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+          resources:
+            limits:
+              memory: 1024Mi
+          

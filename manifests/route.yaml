@@ -1,0 +1,19 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: tech-wallonia-app
+  labels:
+    app: tech-wallonia-app
+    app.kubernetes.io/component: tech-wallonia-app
+    app.kubernetes.io/instance: tech-wallonia-app
+    backstage.io/kubernetes-id: tech-wallonia-app
+  annotations:
+    openshift.io/host.generated: 'true'
+spec:
+  to:
+    kind: Service
+    name: tech-wallonia-app
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None
